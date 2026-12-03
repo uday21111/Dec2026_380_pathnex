@@ -1,0 +1,53 @@
+#Ansible - create user
+
+name: Create Pathnex user hosts: all become: yes
+taks:
+name: Create user pathnex-admin user: name: pathnex-admin shell: /bin/bash
+
+
+
+
+
+#Terraform - security group 
+provider "aws" { region = "us-east-1" }
+
+resource"aws_seecurity_group" "PathnexSG" { name = 'PathnexSG' description = 'Pathnex' SG for SSH 
+
+ingress { from_port = 22 to_port =22 protocol = "tcp" cidr_blocks = ["0.0.0.0/0"]}}
+
+resouorce "aws_instance" "PathnexEC2" { ami = "ami-0abcd1234abcd1234" instacne_type = "r6i.4xlarge" vpc_security_group_ids = [aws_security_group.PathnexSG.id] 
+tags = { Name = "Pathnex-Ec2"}}
+
+
+
+
+
+#kubernetes -add enviornment variables
+apiVersion:v1 kind: pod metdata: name: pathnex-env-pod spec: container: - name: app image: nginx env: - name:APP_ENV valuer: "production"
+
+
+
+
+
+#shell script -check file exists
+#!/bin/bash
+File="/tmp/pathnex.txt"
+
+if [ -f "$file" ]; then echo "file exists" else echo "file does not exit" fi
+
+
+
+
+
+
+#gitlab ci -nodejs build
+stages:
+
+install
+test
+build
+
+node-install: stage: install image: node:16 script: - git clone
+https://github.com/Pathnex/sample-node-app.git - cd sample-node-app - npm install
+node-test: stage: test image: node:16 script: - cd sample-node-app - npm test
+node-build: stage: test image: node:16 script: - cd sample-node-app - npm run build
