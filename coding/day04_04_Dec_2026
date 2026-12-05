@@ -1,0 +1,58 @@
+#jinkinsfile
+Basic CI pipeline { agent any stages { stage('Build') { steps { echo 'building project'}} stage('Test') {steps { echo  'Running tests ' }} stage('Deploy') { steps { echo 'Deploying application' }}}}
+
+
+
+#gitlab ci/cd
+build 
+test
+deploy
+
+build: stage: build script: - echo "Building project"
+
+test: stage: test script: - echo "Running tests "
+
+deploy: stage: deploy script: - echo "Deploying application"
+
+
+
+
+
+#ansible 
+name: Install annd configure Nginx hosts: all become: yes tasks:
+
+name: Configure nginx template: src: nginx.conf.j2 dest: /etc/nginx.conf
+
+name: Start nginx service service: nginx state: started enabled: yes
+
+
+
+#terrafrom 
+EC2 with Security Group resource "awd_security_group" "example"{
+name = "example_security_group" description = "Allow SSH and HTTP" ingress { from port = 22 to_port = 22 protocol = "tcp" cidr_blocks = ["0.0.0.0/0"] }
+
+ingress { from port = 80 to_port = 80 protocol = "tcp" cidr_bloks = ["0.0.0.0/0"] }
+
+egress {from_port = 0 to_port = 0 protocol = "-1" cidr_blocks = ["0.0.0.0/0"]}}
+
+
+
+
+
+#docker:apache container
+FROM ubuntu:22.04 RUN apt update && apt install apache2 -y RUN echo "hello pathnex" > /var/www/html/index.html CMD [ "apachectl" , "-D" , "FOREGROUND"] 
+
+
+
+#bash real path
+/var/www/html
+
+
+
+
+
+
+
+
+
+

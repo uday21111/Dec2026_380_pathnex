@@ -1,0 +1,110 @@
+#jenkinsfile
+
+pipeline {
+	agent any
+	stages {
+		stage('Clone Repository') {
+			steps {
+				git 'https://github.com/pahtnex//sample-repo.git
+		}
+	}
+	stage( 'Build' ) {
+		steps {
+			echo 'Building project from Git repository
+
+		}
+	}
+
+	stage( 'Test' ) {
+		steps {
+			echo 'Running unit tests'
+		}
+	}
+	stage('deploy') {
+		steps {
+			echo 'Deploying application'
+		}
+	}	
+}
+
+
+
+#GitLab CI/CD - eith docker Build
+stages:
+	- build
+	- push
+	- deploy
+build: 
+	stage: build
+	script:
+		- docker build -t pathnex-app .
+push:
+	stage: push
+	script:
+		- docker push pathnex-app
+deploy:
+	stage: deploy
+	script:
+		-kubectl apply -f kubernetes/deployment.yaml
+#Ansible - Create User and Set permissions
+name: Create a new user
+hosts: all
+become: yes
+tasks:
+	- name: Create user
+	  user:
+	    name: Create user
+	    user:
+ 		name pathnex
+		state: present
+		shell: /bin/bash
+	    name: Set permission for the user
+	    file:
+		path: /home/pathnex
+		owner: pathnex
+		mode: '0755'
+
+
+#terraform - Ec2 with tags and volume 
+resource "aws_instance" "pathnexEC2" {
+ami	= "ami-0abcd1234abcd123"
+instance_type = "t2.medium"
+
+tags = {
+  Name = "Pathnex-server"
+ }
+ ebs_blcok_service
+	device_name = "/dev/sdh"
+	volume_size = 50
+ }
+}
+
+
+
+#docker 
+#Python Application
+print("hello pathenx")
+
+FROM python:3.11
+WORKING /opt/pathnex/python-app/
+COPY app.py /opt/pathnex/python-app/
+CMD [ "python" , "/opt/pathnex/python-app/app.py" ]
+
+#Real path
+/opt/pathnex/python-app
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
